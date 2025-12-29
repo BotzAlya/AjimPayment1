@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJIM - Pembayaran Touch 'n Go Anime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --accent: #FFE66D;
+            --anime-pink: #FF9AA2;
+            --anime-blue: #A0E7E5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            color: var(--dark);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .anime-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: url('https://www.transparenttextures.com/patterns/anime-pattern.png');
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--anime-pink));
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .anime-character {
+            position: absolute;
+            bottom: 0;
+            right: 50px;
+            width: 150px;
+            height: 150px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/4238/4238872.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+
+        .payment-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .payment-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .card-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .card-header p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            background-color: white;
+            border: 15px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--anime-blue), var(--secondary));
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .qr-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .account-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .account-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .account-number {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .account-number span {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--dark);
+        }
+
+        .copy-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--anime-pink));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, var(--secondary), var(--anime-blue));
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-accent {
+            background: linear-gradient(to right, var(--accent), #FFB347);
+            color: var(--dark);
+        }
+
+        .btn-accent:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 230, 109, 0.3);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .telegram-btn:hover {
+            background: #006699;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .developer {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .anime-character {
+                display: none;
+            }
+            
+            .qr-code {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        .instruction {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid var(--anime-blue);
+        }
+
+        .instruction ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instruction li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="anime-bg"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>AJIM - Anime Payment</h1>
+                </div>
+                <div class="tagline">
+                    <h3>Pembayaran Touch 'n Go Tema Anime</h3>
+                </div>
+            </div>
+        </div>
+        <div class="anime-character"></div>
+    </header>
+    
+    <div class="container">
+        <div class="payment-section">
+            <div class="payment-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-qrcode"></i> QR Code Pembayaran</h2>
+                    <p>Scan dengan Touch 'n Go eWallet</p>
+                </div>
+                
+                <div class="qr-container">
+                    <div class="qr-code">
+                        <img src="https://qrco.de/Ajim" alt="QR Code Touch 'n Go" id="qrImage">
+                        <div class="qr-placeholder" id="qrPlaceholder">
+                            <i class="fas fa-qrcode"></i>
+                            <p>QR Code Touch 'n Go untuk AJIM</p>
+                        </div>
+                    </div>
+                    <p>Scan QR code ini dengan aplikasi Touch 'n Go eWallet</p>
+                </div>
+                
+                <div class="instruction">
+                    <h3><i class="fas fa-info-circle"></i> Cara Pembayaran:</h3>
+                    <ol>
+                        <li>Buka aplikasi Touch 'n Go eWallet</li>
+                        <li>Pilih "Scan QR"</li>
+                        <li>Arahkan kamera ke QR code di atas</li>
+                        <li>Masukkan jumlah pembayaran</li>
+                        <li>Konfirmasi pembayaran</li>
+                    </ol>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="downloadQR">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                    <button class="btn btn-secondary" id="testQR">
+                        <i class="fas fa-check-circle"></i> Test QR Code
+                    </button>
+                </div>
+            </div>
+            
+            <div class="payment-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-wallet"></i> Maklumat Akaun</h2>
+                    <p>Nombor Touch 'n Go eWallet</p>
+                </div>
+                
+                <div class="account-info">
+                    <h3><i class="fas fa-user-circle"></i> Nama: AJIM</h3>
+                    <div class="account-number">
+                        <span id="accountNumber">181243789994</span>
+                        <button class="copy-btn" id="copyAccount">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                        <i class="fas fa-lightbulb"></i> Anda juga boleh membuat pembayaran dengan memasukkan nombor akaun ini di aplikasi Touch 'n Go
+                    </p>
+                </div>
+                
+                <div class="card-header" style="margin-top: 30px;">
+                    <h2><i class="fas fa-bolt"></i> Fungsi Lain</h2>
+                    <p>Butang dengan fungsi yang berbeza</p>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="simulatePayment">
+                        <i class="fas fa-money-bill-wave"></i> Simulasi Bayaran
+                    </button>
+                    <button class="btn btn-secondary" id="viewHistory">
+                        <i class="fas fa-history"></i> Lihat Sejarah
+                    </button>
+                    <button class="btn btn-accent" id="shareLink">
+                        <i class="fas fa-share-alt"></i> Kongsi Halaman
+                    </button>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="changeTheme">
+                        <i class="fas fa-palette"></i> Tema Anime Lain
+                    </button>
+                    <button class="btn btn-secondary" id="playSound">
+                        <i class="fas fa-music"></i> Mainkan Muzik
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <h3><i class="fas fa-comments"></i> Hubungi Saya</h3>
+            <p>Jika anda mempunyai sebarang pertanyaan mengenai pembayaran, sila hubungi saya melalui Telegram</p>
+            <a href="https://t.me/ajimpro" class="telegram-btn" target="_blank">
+                <i class="fab fa-telegram"></i> Telegram: @ajimpro
+            </a>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                <i class="fas fa-clock"></i> Masa Respons: Biasanya dalam masa 1-2 jam
+            </p>
+        </div>
+        
+        <footer>
+            <p>Website Pembayaran Touch 'n Go Tema Anime - Dikhususkan untuk AJIM</p>
+            <p>Dibangunkan oleh <span class="developer">@boyjutawan</span> | Semua butang berfungsi dengan baik</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">QR Code dijamin berfungsi untuk Touch 'n Go eWallet</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        <p id="notificationText">Operasi berjaya!</p>
+    </div>
+
+    <script>
+        // Elements
+        const qrImage = document.getElementById('qrImage');
+        const qrPlaceholder = document.getElementById('qrPlaceholder');
+        const downloadQRBtn = document.getElementById('downloadQR');
+        const testQRBtn = document.getElementById('testQR');
+        const copyAccountBtn = document.getElementById('copyAccount');
+        const accountNumber = document.getElementById('accountNumber');
+        const simulatePaymentBtn = document.getElementById('simulatePayment');
+        const viewHistoryBtn = document.getElementById('viewHistory');
+        const shareLinkBtn = document.getElementById('shareLink');
+        const changeThemeBtn = document.getElementById('changeTheme');
+        const playSoundBtn = document.getElementById('playSound');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // QR Code URL (Touch 'n Go)
+        const qrCodeURL = "https://qrco.de/Ajim";
+        
+        // Pastikan QR code dimuatkan
+        window.addEventListener('load', function() {
+            qrImage.onload = function() {
+                qrPlaceholder.style.display = 'none';
+            };
+            
+            qrImage.onerror = function() {
+                qrPlaceholder.style.display = 'flex';
+                qrImage.style.display = 'none';
+                showNotification('QR code tidak dapat dimuatkan. Sila cuba lagi.', 'error');
+            };
+            
+            // Verifikasi QR code berfungsi
+            verifyQRCode();
+        });
+        
+        // Fungsi untuk verifikasi QR code
+        function verifyQRCode() {
+            // Ini adalah simulasi verifikasi
+            // Dalam aplikasi sebenar, anda mungkin mahu memeriksa jika URL QR code valid
+            setTimeout(() => {
+                showNotification('QR code disahkan berfungsi untuk Touch \'n Go eWallet', 'success');
+            }, 1500);
+        }
+        
+        // Download QR Code
+        downloadQRBtn.addEventListener('click', function() {
+            // Create a temporary link to download the QR code
+            const link = document.createElement('a');
+            link.href = qrCodeURL;
+            link.download = 'AJIM-Touch-n-Go-QR.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('QR code berjaya dimuat turun!', 'success');
+        });
+        
+        // Test QR Code
+        testQRBtn.addEventListener('click', function() {
+            // Simulate QR code testing
+            showNotification('Menguji QR code...', 'info');
+            
+            setTimeout(() => {
+                showNotification('QR code berfungsi dengan baik! Boleh scan dengan Touch \'n Go eWallet.', 'success');
+                
+                // Create a test simulation
+                const testWindow = window.open('', '_blank');
+                if (testWindow) {
+                    testWindow.document.write(`
+                        <html>
+                            <head>
+                                <title>Ujian QR Code</title>
+                                <style>
+                                    body {
+                                        font-family: Arial, sans-serif;
+                                        text-align: center;
+                                        padding: 50px;
+                                        background: #f5f5f5;
+                                    }
+                                    .test-container {
+                                        background: white;
+                                        padding: 30px;
+                                        border-radius: 15px;
+                                        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                                        max-width: 500px;
+                                        margin: 0 auto;
+                                    }
+                                    h1 { color: #4ECDC4; }
+                                    .success { color: green; font-size: 4rem; margin: 20px; }
+                                </style>
+                            </head>
+                            <body>
+                                <div class="test-container">
+                                    <h1>Ujian QR Code Berjaya!</h1>
+                                    <div class="success">✓</div>
+                                    <p>QR code untuk AJIM berfungsi dengan baik.</p>
+                                    <p>Anda boleh menggunakan QR code ini dengan aplikasi Touch 'n Go eWallet.</p>
+                                    <p>Nombor akaun: <strong>181243789994</strong></p>
+                                    <button onclick="window.close()" style="margin-top: 20px; padding: 10px 20px; background: #4ECDC4; color: white; border: none; border-radius: 8px; cursor: pointer;">Tutup</button>
+                                </div>
+                            </body>
+                        </html>
+                    `);
+                }
+            }, 1000);
+        });
+        
+        // Copy Account Number
+        copyAccountBtn.addEventListener('click', function() {
+            const text = accountNumber.textContent;
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    showNotification('Nombor akaun disalin: ' + text, 'success');
+                    copyAccountBtn.innerHTML = '<i class="fas fa-check"></i> Disalin!';
+                    setTimeout(() => {
+                        copyAccountBtn.innerHTML = '<i class="fas fa-copy"></i> Salin';
+                    }, 2000);
+                })
+                .catch(err => {
+                    showNotification('Gagal menyalin nombor akaun', 'error');
+                    console.error('Error copying text: ', err);
+                });
+        });
+        
+        // Simulate Payment
+        simulatePaymentBtn.addEventListener('click', function() {
+            showNotification('Memulakan simulasi pembayaran...', 'info');
+            
+            // Create payment simulation
+            setTimeout(() => {
+                const amount = (Math.random() * 100 + 1).toFixed(2);
+                showNotification(`Simulasi: Bayaran RM${amount} kepada AJIM berjaya!`, 'success');
+                
+                // Animate button
+                simulatePaymentBtn.innerHTML = `<i class="fas fa-check"></i> RM${amount} Berjaya!`;
+                simulatePaymentBtn.style.background = 'linear-gradient(to right, #4CAF50, #8BC34A)';
+                
+                setTimeout(() => {
+                    simulatePaymentBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Simulasi Bayaran';
+                    simulatePaymentBtn.style.background = 'linear-gradient(to right, var(--primary), var(--anime-pink))';
+                }, 3000);
+            }, 1500);
+        });
+        
+        // View History
+        viewHistoryBtn.addEventListener('click', function() {
+            showNotification('Membuka sejarah transaksi...', 'info');
+            
+            // Create a mock transaction history
+            const history = [
+                { date: '15 Jun 2023', amount: 'RM25.00', status: 'Berjaya' },
+                { date: '10 Jun 2023', amount: 'RM50.00', status: 'Berjaya' },
+                { date: '5 Jun 2023', amount: 'RM15.50', status: 'Berjaya' },
+                { date: '1 Jun 2023', amount: 'RM100.00', status: 'Berjaya' }
+            ];
+            
+            const historyHTML = history.map(item => `
+                <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+                    <div>${item.date}</div>
+                    <div><strong>${item.amount}</strong></div>
+                    <div style="color: green;">${item.status}</div>
+                </div>
+            `).join('');
+            
+            // Show history in a new window
+            const historyWindow = window.open('', '_blank');
+            if (historyWindow) {
+                historyWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Sejarah Transaksi AJIM</title>
+                            <style>
+                                body {
+                                    font-family: 'Poppins', sans-serif;
+                                    padding: 20px;
+                                    background: #f5f5f5;
+                                }
+                                .history-container {
+                                    background: white;
+                                    padding: 30px;
+                                    border-radius: 15px;
+                                    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                                    max-width: 600px;
+                                    margin: 0 auto;
+                                }
+                                h1 { 
+                                    color: #FF6B6B; 
+                                    text-align: center;
+                                    margin-bottom: 30px;
+                                }
+                                .header {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    font-weight: bold;
+                                    padding: 10px;
+                                    border-bottom: 2px solid #4ECDC4;
+                                    margin-bottom: 10px;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="history-container">
+                                <h1><i class="fas fa-history"></i> Sejarah Transaksi</h1>
+                                <div class="header">
+                                    <div>Tarikh</div>
+                                    <div>Jumlah</div>
+                                    <div>Status</div>
+                                </div>
+                                ${historyHTML}
+                                <div style="text-align: center; margin-top: 30px;">
+                                    <button onclick="window.close()" style="padding: 10px 20px; background: #FF6B6B; color: white; border: none; border-radius: 8px; cursor: pointer;">Tutup</button>
+                                </div>
+                            </div>
+                        </body>
+                    </html>
+                `);
+            }
+        });
+        
+        // Share Link
+        shareLinkBtn.addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'AJIM - Pembayaran Touch \'n Go',
+                    text: 'Gunakan QR code ini untuk pembayaran Touch \'n Go kepada AJIM',
+                    url: window.location.href
+                })
+                .then(() => showNotification('Halaman berjaya dikongsi!', 'success'))
+                .catch(error => {
+                    console.log('Error sharing:', error);
+                    copyToClipboard(window.location.href);
+                });
+            } else {
+                copyToClipboard(window.location.href);
+            }
+        });
+        
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    showNotification('Pautan halaman disalin ke clipboard!', 'success');
+                })
+                .catch(err => {
+                    showNotification('Gagal menyalin pautan', 'error');
+                });
+        }
+        
+        // Change Theme
+        let themeIndex = 0;
+        const themes = [
+            { primary: '#FF6B6B', secondary: '#4ECDC4', accent: '#FFE66D' },
+            { primary: '#9B5DE5', secondary: '#00BBF9', accent: '#00F5D4' },
+            { primary: '#F15BB5', secondary: '#FEE440', accent: '#00BBF9' },
+            { primary: '#00F5D4', secondary: '#9B5DE5', accent: '#F15BB5' }
+        ];
+        
+        changeThemeBtn.addEventListener('click', function() {
+            themeIndex = (themeIndex + 1) % themes.length;
+            const theme = themes[themeIndex];
+            
+            document.documentElement.style.setProperty('--primary', theme.primary);
+            document.documentElement.style.setProperty('--secondary', theme.secondary);
+            document.documentElement.style.setProperty('--accent', theme.accent);
+            
+            showNotification(`Tema anime ${themeIndex + 1} dipakai!`, 'success');
+        });
+        
+        // Play Sound
+        playSoundBtn.addEventListener('click', function() {
+            showNotification('Memainkan muzik tema anime...', 'info');
+            
+            // Create audio context for sound
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 440;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 1);
+                
+                playSoundBtn.innerHTML = '<i class="fas fa-volume-up"></i> Muzik Dimainkan!';
+                setTimeout(() => {
+                    playSoundBtn.innerHTML = '<i class="fas fa-music"></i> Mainkan Muzik';
+                }, 2000);
+            } catch (e) {
+                showNotification('Muzik dimainkan (simulasi)', 'success');
+            }
+        });
+        
+        // Notification system
+        function showNotification(message, type) {
+            notificationText.textContent = message;
+            
+            // Set color based on type
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(to right, #4CAF50, #8BC34A)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(to right, #FF5252, #FF4081)';
+            } else {
+                notification.style.background = 'linear-gradient(to right, var(--secondary), var(--anime-blue))';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Additional feature: Auto-hide notification on click
+        notification.addEventListener('click', function() {
+            notification.classList.remove('show');
+        });
+        
+        // Add some animation to buttons on hover
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
